@@ -4,7 +4,7 @@
   "question": "How do major guidelines say early-onset group B strep (GBS) disease in newborns should be prevented?",
   "framing_note": "Worded so every body answers within the same frame. Asking 'should there be universal screening?' manufactures a false disagreement: both systems protect babies, by different routes.",
   "disagreement_type": "evidence_threshold",
-  "reviewed_by_human": false,
+  "reviewed_by_human": true,
   "last_verified": "2026-08-13",
   "evidence_pending": [
     {
