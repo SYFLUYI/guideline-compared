@@ -1,0 +1,72 @@
+{
+  "schema_version": "0.2",
+  "question_id": "eogbs-prevention",
+  "question": "How do major guidelines say early-onset group B strep (GBS) disease in newborns should be prevented?",
+  "framing_note": "Worded so every body answers within the same frame. Asking 'should there be universal screening?' manufactures a false disagreement: both systems protect babies, by different routes.",
+  "disagreement_type": "evidence_threshold",
+  "reviewed_by_human": false,
+  "last_verified": "2026-08-13",
+  "evidence_pending": [
+    {
+      "trial_id": "ISRCTN49639731",
+      "name": "GBS3",
+      "design": "Cluster-randomised trial, 71 maternity units in England and Wales, ~320,000 women: universal testing vs risk-factor strategy; primary outcome all-cause early-onset neonatal sepsis",
+      "expected": "2026",
+      "published_as_of_last_check": false,
+      "status_checked": "2026-08-13",
+      "could_change_stance": ["RCOG", "UK NSC"],
+      "status_url": "https://www.isrctn.com/ISRCTN49639731"
+    }
+  ],
+  "positions": [
+    {
+      "org": "ACOG",
+      "jurisdiction": "United States",
+      "strategy": "universal_screening",
+      "stance": "for",
+      "alternative_approach": null,
+      "summary": "Screen all pregnant women with a vaginal-rectal culture at 36 0/7–37 6/7 weeks. Those who test positive receive intrapartum antibiotic prophylaxis (IAP) during labor, unless a cesarean birth is performed before labor with intact membranes.",
+      "context_note": "This document replaced and updated the obstetric components of the CDC 2010 guideline.",
+      "source": {
+        "title": "Prevention of Group B Streptococcal Early-Onset Disease in Newborns, Committee Opinion No. 797",
+        "year": 2020,
+        "document_status": "committee_opinion_interim_update",
+        "url": "https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2020/02/prevention-of-group-b-streptococcal-early-onset-disease-in-newborns"
+      }
+    },
+    {
+      "org": "RCOG",
+      "jurisdiction": "United Kingdom",
+      "strategy": "universal_screening",
+      "stance": "against",
+      "alternative_approach": {
+        "strategy": "risk_based_iap",
+        "stance": "for",
+        "summary": "Offer intrapartum antibiotic prophylaxis to women with risk factors: a previous baby with GBS disease; GBS found during the current pregnancy; preterm labour; suspected intrapartum infection including suspected chorioamnionitis; fever in labour. Women known to have carried GBS in a previous pregnancy may choose IAP directly, or a late-pregnancy ECM test with IAP if positive."
+      },
+      "summary": "Does not recommend universal bacteriological screening. Prevention is delivered through risk-factor-triggered intrapartum antibiotics.",
+      "context_note": "The UK position is a chain, not a single document: the UK National Screening Committee decides screening policy and does not recommend universal GBS screening, citing test accuracy, unnecessary antibiotic exposure, and an unclear benefit–harm balance; RCOG guidance operates downstream of that decision.",
+      "upstream_authority_url": "https://view-health-screening-recommendations.service.gov.uk/group-b-streptococcus/",
+      "source": {
+        "title": "Prevention of Early-onset Neonatal Group B Streptococcal Disease, Green-top Guideline No. 36 (3rd edition)",
+        "year": 2017,
+        "document_status": "full_guideline",
+        "url": "https://obgyn.onlinelibrary.wiley.com/doi/10.1111/1471-0528.14821"
+      }
+    }
+  ],
+  "agreements": [
+    "GBS is a leading cause of serious early-onset infection in newborns.",
+    "Transmission is vertical: from a colonised mother to the baby around birth.",
+    "Intrapartum antibiotics given to the mother reduce early-onset GBS disease in the baby.",
+    "Without prophylaxis, roughly 1–2% of babies born to colonised mothers develop early-onset disease."
+  ],
+  "disagreement_explainer": "The two bodies do not disagree about facts. They disagree about whether a positive screening culture predicts which baby will actually become ill well enough to justify exposing a large population of mothers and babies to antibiotics. That is a judgment about evidence sufficiency — which is why a single large trial (GBS3) could move one side.",
+  "questions_for_clinician": [
+    "At how many weeks will my GBS screening be done, and when will I get the result?",
+    "If my culture is positive, what exactly is this practice's intrapartum antibiotic protocol?",
+    "What happens if labour moves too fast for a full 4 hours of antibiotics before delivery?",
+    "Does my GBS result from a previous pregnancy change the plan for this one?",
+    "If I'm allergic to penicillin, what alternative will you use — and will you test susceptibility first?"
+  ]
+}

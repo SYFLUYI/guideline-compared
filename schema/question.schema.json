@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "GuidelineComparisonQuestion",
+  "description": "Schema v0.2 — encodes the decisions from the GBS page build: stance + alternative_approach (a position can oppose strategy X while endorsing Y), disagreement_type (the page's most important field), minimal evidence_pending, and the reviewed_by_human gate. upstream_authority is deliberately NOT a field yet (backlog: promote when a second instance appears); the UK NSC chain lives in context_note prose.",
+  "type": "object",
+  "required": ["question_id", "question", "disagreement_type", "reviewed_by_human", "last_verified", "positions"],
+  "properties": {
+    "schema_version": { "const": "0.2" },
+    "question_id": { "type": "string", "pattern": "^[a-z0-9-]+$",
+      "description": "RULE: the question must be answerable by every body within the same frame. If not, split it." },
+    "question": { "type": "string" },
+    "framing_note": { "type": "string" },
+    "disagreement_type": { "enum": ["factual", "evidence_threshold", "values_tradeoff", "resource_context"] },
+    "reviewed_by_human": { "type": "boolean",
+      "description": "Must be true before the page ships without the DRAFT badge." },
+    "last_verified": { "type": "string", "format": "date" },
+    "evidence_pending": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["trial_id", "expected", "could_change_stance"],
+        "properties": {
+          "trial_id": { "type": "string" },
+          "name": { "type": "string" },
+          "design": { "type": "string" },
+          "expected": { "type": "string" },
+          "published_as_of_last_check": { "type": "boolean" },
+          "status_checked": { "type": "string", "format": "date" },
+          "could_change_stance": { "type": "array", "items": { "type": "string" } },
+          "status_url": { "type": "string" }
+        }
+      }
+    },
+    "positions": {
+      "type": "array", "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["org", "jurisdiction", "strategy", "stance", "summary", "source"],
+        "properties": {
+          "org": { "type": "string" },
+          "jurisdiction": { "type": "string" },
+          "strategy": { "type": "string" },
+          "stance": { "enum": ["for", "against", "conditional", "no_recommendation"] },
+          "alternative_approach": {
+            "description": "Required when stance is 'against': what the body does instead. Without this, 'against' reads as 'does nothing' — which is wrong and dangerous.",
+            "type": ["object", "null"],
+            "properties": {
+              "strategy": { "type": "string" },
+              "stance": { "enum": ["for", "conditional"] },
+              "summary": { "type": "string" },
+              "question_ref": { "type": "string", "description": "Optional question_id link once the alternative has its own page — keeps contradiction detection structural." }
+            }
+          },
+          "summary": { "type": "string" },
+          "context_note": { "type": "string" },
+          "upstream_authority_url": { "type": "string" },
+          "source": {
+            "type": "object",
+            "required": ["title", "year", "document_status", "url"],
+            "properties": {
+              "title": { "type": "string" },
+              "year": { "type": "integer" },
+              "document_status": { "enum": ["full_guideline", "committee_opinion", "committee_opinion_interim_update", "practice_bulletin", "policy_decision"] },
+              "url": { "type": "string" }
+            }
+          }
+        },
+        "if": { "properties": { "stance": { "const": "against" } } },
+        "then": { "required": ["alternative_approach"] }
+      }
+    },
+    "agreements": { "type": "array", "items": { "type": "string" } },
+    "disagreement_explainer": { "type": "string" },
+    "questions_for_clinician": { "type": "array", "items": { "type": "string" } }
+  }
+}
